@@ -1,6 +1,7 @@
 import { getModelById, getVideoModelById, getI2IModelById, getI2VModelById, getV2VModelById, getLipSyncModelById } from './models.js';
 
-const BASE_URL = 'https://api.muapi.ai';
+const isElectron = typeof window !== 'undefined' && !!window.localAI?.isElectron;
+const BASE_URL = (typeof window === 'undefined' || isElectron) ? 'https://api.muapi.ai' : '/api';
 const PROXY_WF_BASE = '/api/workflow';
 
 async function pollForResult(requestId, key, maxAttempts = 900, interval = 2000) {
